@@ -1,0 +1,80 @@
+ext4, xfs, FAT32(vfat), NTFS, tmpfs(RAM)
+df [옵션] [경로]
+df -h
+df -T
+df -H
+du [옵션] [경로]
+du -h
+du -s
+du -sh /etc 2> /dev/null
+
+lsblk [옵션]
+물리디스크 : sda, sdb, sdc ....
+논리디스크 : sda - sda1, sda2 ...
+lsblk -f
+lsblk -p
+
+fdisk [옵션] [디스크명]
+fdisk -l
+fdisk /dev/sdb
+
+mkfs [옵션] [파일시스템] [장치명]
+mkfs.[파일시스템] [장치명]
+mkfs.ext4 /dev/sdb1
+mkfs.exFAT /dev/sdb1
+
+mount [옵션] [장치명] [디렉터리]
+mount /dev/sdb1 /mnt/
+mount | grep sdb1
+
+umount [옵션] [장치명 또는 마운트포인트]
+umount /dev/sdb1
+
+adduser [사용자명]
+adduser user1
+cat /etc/passwd | grep user1
+tail -n 1 /etc/passwd
+passwd [사용자명]
+passwd user1
+
+deluser [사용자명]
+deluser user1 --remove-home
+
+history [옵션] [인자]
+echo $HISTSIZE
+history 10
+![번호]
+
+find [경로] [조건]
+find /usr/bin -name influx
+find /usr/bin -sizw +5M -size -10M
+find /usr/bin -sizw +5M -size -10M -exed ls -lh {} \;
+find /usr/bin -sizw +5M -size -10M -exed cp {}~.test \;
+
+ip addr
+
+sudo ufw [명령] [방향] [옵션] [대상]
+sudo ufw status verbose
+ufw allow 80/tcp
+ufw deny 22/tcp
+ufw reject 25/tcp
+ufw delete allow 80/tcp
+ufw status
+ufw enable
+ufw disable
+ufw reset
+ufw default deny outgoing
+ufw allow in 22/tcp
+ufw deny out 25/tcp
+ufw allow from 192.168.0.10
+ufw allow from 192.168.0.10 to ansy port 22
+ufw allow 53 proto udb
+ufw allow to any port 443
+cat /etc/serives | grep 443
+
+firewall-cmd [옵션/동작]
+systemctl enable firewalld
+firewall-cmd --state
+firewall-cmd --list-all
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
