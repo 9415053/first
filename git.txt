@@ -1,0 +1,9 @@
+git add git.txt
+git commit -m '1'
+git branch -M main
+git remote add origin https://github.com/9415053/first.git
+git push -u origin main
+
+git add git.txt
+git commit -m '1'
+git push -u origin main
